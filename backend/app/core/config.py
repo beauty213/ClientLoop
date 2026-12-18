@@ -11,6 +11,7 @@ class Config(BaseSettings):
     app_mode: Literal["local", "supabase"] = "supabase"
     database_url: str
     local_password: str = ""
+    local_skip_login: bool = False
     local_github_id: str = ""
     allowed_origin: str = "http://127.0.0.1:5173"
     supabase_url: str = ""
@@ -35,5 +36,7 @@ if (cfg.app_mode == "supabase" or cfg.local_github_id) and (
     raise RuntimeError("Configure the Supabase URL and publishable key.")
 if cfg.app_mode == "supabase" and cfg.memory_provider != "hindsight":
     raise RuntimeError("Hosted mode requires Hindsight.")
+if cfg.app_mode == "supabase" and cfg.local_skip_login:
+    raise RuntimeError("Hosted mode cannot skip sign-in.")
 if cfg.local_github_id and not cfg.local_github_id.isdecimal():
     raise RuntimeError("LOCAL_GITHUB_ID must be a numeric account ID.")

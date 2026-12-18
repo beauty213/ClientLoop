@@ -46,6 +46,8 @@ def logout(creds: HTTPAuthorizationCredentials = Depends(bearer)):
 
 def identity(creds: HTTPAuthorizationCredentials = Depends(bearer)) -> UUID:
     if not creds:
+        if cfg.app_mode == "local" and cfg.local_skip_login:
+            return LOCAL_SUBJECT
         raise HTTPException(401, "Please sign in.")
     token = creds.credentials
     if cfg.app_mode == "local" and _sessions.get(token, 0) > time.time():

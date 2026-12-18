@@ -328,3 +328,15 @@ def test_workspace_uses_one_authenticated_scope(api, monkeypatch, seed):
     subject = uuid4()
     assert api.get(path, headers=with_token).status_code == 403
     assert api.get(path, headers={"Authorization": ""}).status_code == 401
+
+
+def test_local_skip_login(api, monkeypatch):
+    monkeypatch.setattr(cfg, "local_skip_login", True)
+    assert api.get("/api/v1/config").json()["skip_login"] is True
+    assert api.get("/api/v1/me", headers={"Authorization": ""}).json()["role"] == "admin"
+    assert api.get("/api/v1/me", headers={"Authorization": "Bearer wrong"}).status_code == 401
+    monkeypatch.setattr(cfg, "app_mode", "supabase")
+    assert "skip_login" not in api.get("/api/v1/config").json()
+    with pytest.raises(HTTPException) as err:
+        identity(None)
+    assert err.value.status_code == 401

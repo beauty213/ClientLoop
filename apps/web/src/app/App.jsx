@@ -144,6 +144,7 @@ export default function App() {
       value={{
         ...data,
         runs: data["agent-runs"],
+        skipLogin: Boolean(auth.skipLogin),
         act,
         api,
         refresh,

@@ -46,7 +46,7 @@ export function Brand() {
   );
 }
 export default function Shell({ children }) {
-  const { me } = useWorkspace();
+  const { me, skipLogin } = useWorkspace();
   const [show, toggle] = useState(false);
   const loc = useLocation();
   useEffect(() => {
@@ -96,9 +96,11 @@ export default function Shell({ children }) {
         <footer>
           <span className="avatar">{initials(me.name)}</span>
           {me.name}
-          <button aria-label="Sign out" onClick={logout}>
-            <LogOut />
-          </button>
+          {!skipLogin && (
+            <button aria-label="Sign out" onClick={logout}>
+              <LogOut />
+            </button>
+          )}
         </footer>
       </aside>
       <main>{children}</main>

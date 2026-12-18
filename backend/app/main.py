@@ -87,11 +87,14 @@ def health():
 @app.get("/api/v1/config")
 def config():
     github = cfg.app_mode == "supabase" or bool(cfg.local_github_id)
-    return {
+    data = {
         "mode": cfg.app_mode,
         "url": cfg.supabase_url if github else None,
         "key": cfg.supabase_publishable_key if github else None,
     }
+    if cfg.app_mode == "local" and cfg.local_skip_login:
+        data["skip_login"] = True
+    return data
 
 
 app.post("/api/v1/login")(login)

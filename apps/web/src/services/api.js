@@ -30,6 +30,11 @@ export async function api(path, data, method) {
 }
 export async function start() {
   const cfg = await api("config");
+  if (cfg.mode === "local" && cfg.skip_login) {
+    localToken = null;
+    sessionStorage.removeItem("clientloop");
+    return { mode: cfg.mode, authenticated: true, skipLogin: true };
+  }
   const destination = sessionStorage.getItem(returnKey);
   sessionStorage.removeItem(returnKey);
   localToken =

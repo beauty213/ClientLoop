@@ -21,6 +21,7 @@ export default defineConfig({
       env: {
         ALLOWED_ORIGIN: "http://127.0.0.1:5174",
         MEMORY_PROVIDER: "local",
+        LOCAL_SKIP_LOGIN: "false",
         GITHUB_USE_CLI: "false",
         GITHUB_TOKEN: "",
         LOCAL_GITHUB_ID: "",
