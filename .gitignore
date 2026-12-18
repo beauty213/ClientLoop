@@ -1,6 +1,12 @@
 .env
 .env.*
 !.env.example
+.envrc
+*.pem
+*.key
+*.token
+*secrets*.json
+*credentials*.json
 
 node_modules/
 __pycache__/
