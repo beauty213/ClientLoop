@@ -7,6 +7,7 @@ export default defineConfig({
     host: "127.0.0.1",
     port: 5173,
     strictPort: true,
+    ...(process.env.LOOP_TUNNEL === "1" ? { allowedHosts: true } : {}),
     proxy: { "/api": process.env.LOOP_API_PROXY || "http://127.0.0.1:8000" },
   },
 });
